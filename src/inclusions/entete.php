@@ -12,5 +12,13 @@
     <nav class="container site-nav" aria-label="Navigation principale">
         <a class="brand" href="index.php">Campus activités</a>
         <a href="activites.php">Catalogue</a>
+        <?php if (isset($_SESSION["utilisateur_id"])) { ?>
+            <a href="mes_inscriptions.php">Mes inscriptions</a>
+            <span>Bonjour <?= htmlspecialchars($_SESSION["prenom"], ENT_QUOTES, "UTF-8") ?></span>
+            <a href="deconnexion.php">Déconnexion</a>
+        <?php } else { ?>
+            <a href="login.php">Connexion</a>
+            <a href="inscription.php">Créer un compte</a>
+        <?php } ?>
     </nav>
 </header>
